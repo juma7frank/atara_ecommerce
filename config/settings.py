@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     # 3rd Party Packages
     "rest_framework",
+    "rest_framework.authtoken",  # Added for creating secure user login tokens!
     "corsheaders",
     # Atara Local Apps
     "products",
@@ -129,3 +130,14 @@ STATIC_URL = "static/"
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",
 ]
+
+import os
+
+# The base URL to use when referring to media files (e.g., http://localhost:8000/media/...)
+MEDIA_URL = "/media/"
+
+# The absolute path to the directory where user-uploaded media files will be saved on your computer.
+MEDIA_ROOT = os.path.join(BASE_DIR, "media")
+
+# Tell Django to reference our custom User model in the users app.
+AUTH_USER_MODEL = "users.User"
