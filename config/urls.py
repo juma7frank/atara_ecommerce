@@ -27,6 +27,8 @@ urlpatterns = [
     path("api/products/", include("products.urls")),
     # Connects the user routing table to the main configuration file.
     path("api/users/", include("users.urls")),
+    # Directs order and checkout requests to the orders app urls routing mapping.
+    path("api/orders/", include("orders.urls")),
 ]
 
 # Importantly, tell Django where to for media/uploaded product images during development.
