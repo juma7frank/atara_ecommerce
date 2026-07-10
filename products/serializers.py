@@ -2,7 +2,7 @@ from rest_framework import serializers
 from .models import Category, Product, ProductVariant
 
 
-class CategorySerializers(serializers.ModelSerializer):
+class CategorySerializer(serializers.ModelSerializer):
     """This serializer converts Categories models into JSON format."""
 
     class Meta:
@@ -26,7 +26,7 @@ class ProductSerializer(serializers.ModelSerializer):
     """This serializer merges everything together for a complete Product detail view."""
 
     # Nest the Category details directly inside the product.
-    category = CategorySerializers(read_only=True)
+    category = CategorySerializer(read_only=True)
     # Nest all the related variants inside this product (e.g, all color options for a single design)
     variants = ProductVariantSerializer(many=True, read_only=True)
 
