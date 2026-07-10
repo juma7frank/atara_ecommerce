@@ -25,6 +25,7 @@ class Product(models.Model):
         Category, on_delete=models.CASCADE, related_name="products"
     )
     name = models.CharField(max_length=200)
+    # A slug is a URL friendly text (e.g., "Silk scrunchies" becomes "silk scrunchies")
     slug = models.SlugField(max_length=200, unique=True)
     description = models.TextField()
     base_price = models.DecimalField(max_digits=6, decimal_places=2)  # e.g 12.99
