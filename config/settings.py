@@ -38,9 +38,9 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     # 3rd Party Packages
+    "corsheaders", # For allowing comunication with the frontend.
     "rest_framework",
     "rest_framework.authtoken",  # Added for creating secure user login tokens!
-    "corsheaders",
     # Atara Local Apps
     "products",
     "orders",
@@ -141,3 +141,12 @@ MEDIA_ROOT = os.path.join(BASE_DIR, "media")
 
 # Tell Django to reference our custom User model in the users app.
 AUTH_USER_MODEL = "users.User"
+
+# Whitelist our React local development server.
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+]
+
+# (Optional) If you plan to send login cookies/tokens back and forth later
+CORS_ALLOW_CREDENTIALS = True
