@@ -28,8 +28,9 @@ class ProductListView(generics.ListAPIView):
     )
     serializer_class = ProductSerializer
 
-
-class ProductDetailView(generics.ListAPIView):
+# CHANGED: Inherit from RetreiveAPIView, instead of ListAPIView!
+# This is because we want to retrievea single object by its lookup field.
+class ProductDetailView(generics.RetrieveAPIView):
     """
     This view handles showing the details of a SINGLE product when clicked.
     It uses the unique 'slug' field to find the correct product.
