@@ -40,6 +40,12 @@ class Order(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
+    # Link M-Pesa Payments to Order
+    chekout_request_id = models.CharField(
+        max_length=255, unique=True, null=True, blank=True
+    )
+    mpesa_receipt_number = models.CharField(max_length=100, null=True, blank=True)
+
     def __str__(self):
         """Return the string representaion of the order."""
         return f"Order #{self.id} by {self.shipping_name}"
