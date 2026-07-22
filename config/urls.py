@@ -25,6 +25,8 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     # Directs any product-related API requests to our product app urls.
     path("api/products/", include("products.urls")),
+    # Include our new Payments routing group.
+    path("api/payments/", include("payments.urls")),
     # Connects the user routing table to the main configuration file.
     path("api/users/", include("users.urls")),
     # Directs order and checkout requests to the orders app urls routing mapping.
