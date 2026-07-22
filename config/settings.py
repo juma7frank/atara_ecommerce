@@ -25,7 +25,13 @@ SECRET_KEY = "django-insecure-#c+2syj9bq27umg@e14o0-)sidir72l+h0yl-p+s)z2zh9(b_s
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    "127.0.0.1",
+    "localhost",
+    "fabric-equipment-casino.ngrok-free.dev",  # Allows Ngrok Traffic.
+    ".ngrok-free.dev",  # Wildcard for any Ngrok Tunnel.
+    ".ngrok-free.app",
+]
 
 
 # Application definition
@@ -38,13 +44,15 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     # 3rd Party Packages
-    "corsheaders", # For allowing comunication with the frontend.
+    "django_daraja",
+    "corsheaders",  # For allowing comunication with the frontend.
     "rest_framework",
     "rest_framework.authtoken",  # Added for creating secure user login tokens!
     # Atara Local Apps
     "products",
     "orders",
     "users",
+    "payments",
 ]
 
 MIDDLEWARE = [
@@ -150,3 +158,33 @@ CORS_ALLOWED_ORIGINS = [
 
 # (Optional) If you plan to send login cookies/tokens back and forth later
 CORS_ALLOW_CREDENTIALS = True
+
+# ==============================================================================
+# MPESA DARAJA SANDBOX CONFIGURATION
+# ==============================================================================
+# These credentials allow us to communicate with Safaricom's testing environment.
+
+# 1. Register 'django_daraja' in your INSTALLED_APPS if you haven't already:
+# INSTALLED_APPS += ['django_daraja']
+
+# The business shortcode for Lipa Na M-PESA online sandbox testing.
+MPESA_EXPRESS_SHORTCODE = "174379"
+
+# The passkey used to generate the password for the online STK push request.
+MPESA_PASSKEY = "bfb279f9aa9bdbcf158e97dd71a467cd2e0c893059b10f78e6b72ada1ed2c919"
+
+# Safaricom Sandbox Consumer Key and Consumer Secret (used to generate OAuth tokens).
+MPESA_CONSUMER_KEY = "edqlF7NRkdbL0Gj4TfbYErvXXhkGUKRzFluAdBG7hwkEF9tc"
+MPESA_CONSUMER_SECRET = (
+    "w9yD0PNXPMVSg5GGf5lYLkKaGUC16suMIJfKYvpnK4zwVzl96Kukw3C2GBe7YSpg"
+)
+
+# The environment type: 'sandbox' for testing, 'production' for live systems.
+MPESA_ENVIRONMENT = "sandbox"
+
+# IMPORTANT: This is the URL where Safaricom will send the transaction status.
+# During local development on localhost, Safaricom's servers cannot find your computer.
+# We will replace this placeholder with an Ngrok secure HTTPS tunnel URL later!
+MPESA_CALLBACK_URL = (
+    "https://fabric-equipment-casino.ngrok-free.dev/api/payments/mpesa_callback/"
+)
